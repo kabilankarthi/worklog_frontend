@@ -1,0 +1,54 @@
+
+{
+  "description": "JSON Schemas for Asika's WorkTrack Backend - Updated for Monthly Rates",
+  "endpoints": {
+    "GET /entries": {
+      "description": "Retrieve all work logs",
+      "response": [
+        {
+          "id": "string (uuid)",
+          "date": "string (YYYY-MM-DD)",
+          "startTime": "string (HH:mm)",
+          "endTime": "string (HH:mm)",
+          "duration": "number (decimal hours)",
+          "notes": "string (optional)"
+        }
+      ]
+    },
+    "GET /expenses": {
+      "description": "Retrieve all expenses",
+      "response": [
+        {
+          "id": "string (uuid)",
+          "date": "string (YYYY-MM-DD)",
+          "category": "Travel | Meals | Equipment | Software | Other",
+          "amount": "number",
+          "description": "string (optional)"
+        }
+      ]
+    },
+    "GET /profile": {
+      "description": "Retrieve user profile and rate configurations",
+      "response": {
+        "name": "string",
+        "defaultHourlyRate": "number",
+        "monthlyRates": {
+          "YYYY-MM": "number (e.g., '2023-10': 45.0)"
+        }
+      }
+    },
+    "POST /profile/monthly-rate": {
+      "description": "Update or set the hourly rate for a specific month",
+      "requestBody": {
+        "monthKey": "string (YYYY-MM)",
+        "rate": "number"
+      },
+      "response": {
+        "success": "boolean"
+      }
+    }
+  },
+  "notes": {
+    "calculation": "Income for an entry should be calculated as (entry.duration * profile.monthlyRates[entry_month] || profile.defaultHourlyRate)"
+  }
+}
